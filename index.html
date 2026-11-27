@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pasang WiFi XL Home - Internet Rumah Cepat & Stabil</title>
-<meta name="description" content="Pasang WiFi XL Home mulai Rp219.000/bulan. Pilih paket 100Mbps sampai 1000Mbps. Daftar mudah lewat WhatsApp.">
+<meta name="description" content="Pasang WiFi XL Home mulai Rp219.000/bulan. Unlimited tanpa FUP, gratis instalasi, speed simetris 1:1. Daftar mudah lewat WhatsApp.">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;color:#17202a;background:#f5f8ff}
 header{background:linear-gradient(135deg,#0a3d91,#1273ea);color:#fff;text-align:center;padding:48px 20px}
@@ -15,28 +15,35 @@ main{max-width:900px;margin:auto;padding:30px 16px}
 .group h2{margin:0;padding:16px 20px;color:#fff;font-size:1.15rem;background:#0a3d91}
 .group.b h2{background:#e8590c}
 .group .sub{margin:0;padding:12px 20px 0;color:#667;font-size:.9rem}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid #eef1f6}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid #eef1f6}
 .row:last-child{border-bottom:0}
-.name{font-weight:700;color:#0a3d91}.group.b .name{color:#c2410c}
-.price{font-weight:800;font-size:1.1rem;white-space:nowrap}.price small{font-weight:400;color:#667;font-size:.75rem}
-.row .btn{padding:8px 16px;font-size:.85rem;white-space:nowrap}
-@media(max-width:480px){.row{flex-wrap:wrap}.row .btn{width:100%;text-align:center}}
+.info{flex:1;min-width:0}
+.name{font-weight:700;color:#0a3d91;font-size:1.05rem}.group.b .name{color:#c2410c}
+.ideal{display:inline-block;background:#e7f0ff;color:#0a3d91;font-size:.78rem;font-weight:700;border-radius:20px;padding:3px 10px;margin:5px 0}
+.group.b .ideal{background:#ffeadb;color:#c2410c}
+.perks{list-style:none;margin:4px 0 0;padding:0;font-size:.85rem;color:#3b4552}
+.perks li:before{content:"✔ ";color:#16a34a;font-weight:700}
+.buy{text-align:right}
+.price{font-weight:800;font-size:1.15rem;white-space:nowrap}.price small{font-weight:400;color:#667;font-size:.75rem}
+.buy .btn{padding:8px 16px;font-size:.85rem;white-space:nowrap;margin-top:6px}
+@media(max-width:520px){.row{flex-wrap:wrap}.buy{width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px}.buy .btn{margin-top:0}}
 footer{text-align:center;padding:24px;color:#667;font-size:.85rem}
 .float{position:fixed;right:16px;bottom:16px;box-shadow:0 4px 14px #0004}
 </style></head><body>
 <header><div class="logo"><img src="logo.png" alt="XL Home" height="48"></div><h1>Pasang WiFi XL Home</h1><p>Internet rumah cepat, stabil, tanpa ribet. Pilih paket sesuai kebutuhan keluarga kamu.</p>
 <a class="btn" href="https://wa.me/6287873867095?text=Halo%2C%20saya%20mau%20pasang%20WiFi%20XL%20Home" target="_blank">Daftar via WhatsApp</a></header>
 <main>
-<div class="feat"><div>⚡<br><b>Cepat</b><br>Sampai 1000Mbps</div><div>🏠<br><b>Untuk Rumah</b><br>Cocok untuk keluarga</div><div>💬<br><b>Daftar Mudah</b><br>Cukup lewat WhatsApp</div></div>
+<div class="feat"><div>♾️<br><b>Unlimited</b><br>Tanpa FUP</div><div>🛠️<br><b>Gratis Instalasi</b><br>Tanpa biaya pasang</div><div>⚖️<br><b>Speed Simetris</b><br>Upload : Download 1 : 1</div></div>
 <div class="group"><h2>Paket Reguler</h2><p class="sub">Untuk 1 rumah, pilih kecepatan sesuai kebutuhan.</p><div id="reg"></div></div>
 <div class="group b"><h2>Paket Bundling</h2><p class="sub">Paket hemat untuk beberapa lokasi sekaligus.</p><div id="bun"></div></div>
 </main>
 <footer>© Pasang WiFi XL Home · WhatsApp 0878-7386-7095<br>Harga dapat berubah sewaktu-waktu. Hubungi kami untuk info terbaru.</footer>
 <a class="btn float" href="https://wa.me/6287873867095" target="_blank">💬 Chat WhatsApp</a>
 <script>
-const R=[["Paket 100Mbps",219000],["Paket 250Mbps",229000],["Paket 300Mbps",239000],["Paket 400Mbps",299000],["Paket 500Mbps",399000],["Paket 1000Mbps",899000]];
-const B=[["Paket 3M 100Mbps",650000],["Paket 3 Get 4 50Mbps",650000],["Paket 3 Get 4 100Mbps",790000]];
-const row=([n,p])=>`<div class="row"><div class="name">${n}</div><div class="price">Rp ${p.toLocaleString("id-ID")}<small> /bulan</small></div><a class="btn" target="_blank" href="https://wa.me/6287873867095?text=${encodeURIComponent("Halo, saya tertarik "+n)}">Pilih Paket</a></div>`;
+const D={50:"3-5",100:"6-8",250:"10-13",300:"15-18",400:"20-24",500:"25-27",1000:"30"};
+const R=[["Paket 100Mbps",219000,100],["Paket 250Mbps",229000,250],["Paket 300Mbps",239000,300],["Paket 400Mbps",299000,400],["Paket 500Mbps",399000,500],["Paket 1000Mbps",899000,1000]];
+const B=[["Paket 3M 100Mbps",650000,100],["Paket 3 Get 4 50Mbps",650000,50],["Paket 3 Get 4 100Mbps",790000,100]];
+const row=([n,p,s])=>`<div class="row"><div class="info"><div class="name">${n}</div><div class="ideal">Ideal ${D[s]} Perangkat</div><ul class="perks"><li>Unlimited tanpa FUP</li><li>Gratis biaya instalasi</li><li>Speed simetris 1 : 1</li></ul></div><div class="buy"><div class="price">Rp ${p.toLocaleString("id-ID")}<small> /bulan</small></div><a class="btn" target="_blank" href="https://wa.me/6287873867095?text=${encodeURIComponent("Halo, saya tertarik "+n)}">Pilih Paket</a></div></div>`;
 document.getElementById("reg").innerHTML=R.map(row).join("");
 document.getElementById("bun").innerHTML=B.map(row).join("");
 </script></body></html>
