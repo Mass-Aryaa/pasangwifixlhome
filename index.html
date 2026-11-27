@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pasang WiFi XL Home - Internet Rumah Cepat & Stabil</title>
+<meta name="description" content="Pasang WiFi XL Home mulai Rp219.000/bulan. Pilih paket 100Mbps sampai 1000Mbps. Daftar mudah lewat WhatsApp.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;color:#17202a;background:#f5f8ff}
+header{background:linear-gradient(135deg,#0a3d91,#1273ea);color:#fff;text-align:center;padding:48px 20px}
+header h1{margin:0 0 10px;font-size:2rem}header p{margin:0 auto 22px;max-width:520px;opacity:.95}
+.btn{display:inline-block;background:#25d366;color:#fff;text-decoration:none;font-weight:700;padding:13px 24px;border-radius:30px}
+main{max-width:1000px;margin:auto;padding:30px 16px}h2{text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 2px 10px #0001;text-align:center}
+.card h3{margin:0 0 6px;color:#0a3d91}.price{font-size:1.5rem;font-weight:800;margin:8px 0}.price small{font-size:.8rem;font-weight:400;color:#667}
+.card .btn{padding:10px 18px;margin-top:8px;font-size:.9rem}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:30px 0}
+.feat div{background:#fff;border-radius:12px;padding:16px;text-align:center}
+footer{text-align:center;padding:24px;color:#667;font-size:.85rem}
+.float{position:fixed;right:16px;bottom:16px;box-shadow:0 4px 14px #0004}
+</style></head><body>
+<header><h1>Pasang WiFi XL Home</h1><p>Internet rumah cepat, stabil, tanpa ribet. Pilih paket sesuai kebutuhan keluarga kamu.</p>
+<a class="btn" href="https://wa.me/6287873867095?text=Halo%2C%20saya%20mau%20pasang%20WiFi%20XL%20Home" target="_blank">Daftar via WhatsApp</a></header>
+<main>
+<div class="feat"><div>⚡<br><b>Cepat</b><br>Sampai 1000Mbps</div><div>🏠<br><b>Untuk Rumah</b><br>Cocok untuk keluarga</div><div>💬<br><b>Daftar Mudah</b><br>Cukup lewat WhatsApp</div></div>
+<h2>Pilihan Paket</h2><div class="grid" id="g"></div>
+</main>
+<footer>© Pasang WiFi XL Home · WhatsApp 0878-7386-7095<br>Harga dapat berubah sewaktu-waktu. Hubungi kami untuk info terbaru.</footer>
+<a class="btn float" href="https://wa.me/6287873867095" target="_blank">💬 Chat WhatsApp</a>
+<script>
+const P=[["Paket 100Mbps",219000],["Paket 250Mbps",229000],["Paket 300Mbps",239000],["Paket 400Mbps",299000],["Paket 500Mbps",399000],["Paket 1000Mbps",899000],["Paket 3M 100Mbps",650000],["Paket 3 Get 4 50Mbps",650000],["Paket 3 Get 4 100Mbps",790000]];
+document.getElementById("g").innerHTML=P.map(([n,p])=>`<div class="card"><h3>${n}</h3><div class="price">Rp ${p.toLocaleString("id-ID")}<small> /bulan</small></div><a class="btn" target="_blank" href="https://wa.me/6287873867095?text=${encodeURIComponent("Halo, saya tertarik "+n)}">Pilih Paket</a></div>`).join("");
+</script></body></html>
