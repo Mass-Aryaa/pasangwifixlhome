@@ -51,7 +51,7 @@ footer{text-align:center;padding:24px;color:#667;font-size:.85rem}
 </main>
 <footer>© Pasang WiFi XLHome · WhatsApp 0878-7386-7095<br>Harga dapat berubah sewaktu-waktu. Hubungi kami untuk info terbaru.</footer>
 <a class="btn float" href="#" onclick="openF(event)">💬 Chat WhatsApp</a>
-<div class="ov" id="ov"><form class="modal" id="f"><button type="button" class="x" onclick="closeF()">&times;</button><h3>Daftar Pasang WiFi XLHome</h3><p>Isi data berikut, lalu lanjut ke WhatsApp.</p>
+<div class="ov" id="ov"><form class="modal" id="f"><button type="button" class="x" onclick="closeF()">&times;</button><h3>Daftar Pasang WiFi XLHome</h3><p>Isi data berikut, lalu lanjut ke WhatsApp.</p><p id="pk" style="font-weight:700;color:#e8590c"></p>
 <label for="nm">Nama</label><input id="nm" required placeholder="Nama lengkap">
 <label for="hp">No HP</label><input id="hp" type="tel" inputmode="tel" required placeholder="08xxxxxxxxxx">
 <label for="al">Alamat</label><textarea id="al" required placeholder="Alamat lengkap pemasangan"></textarea>
@@ -59,15 +59,16 @@ footer{text-align:center;padding:24px;color:#667;font-size:.85rem}
 <script>
 const D={50:"3-5",100:"6-8",250:"10-13",300:"15-18",400:"20-24",500:"25-27",1000:"30"};
 const R=[["Paket 100Mbps",219000,100],["Paket 250Mbps",229000,250],["Paket 300Mbps",239000,300,1],["Paket 400Mbps",299000,400],["Paket 500Mbps",399000,500],["Paket 1000Mbps",899000,1000]];
-const B=[["Paket 3M 100Mbps",650000,100],["Paket 3 Get 4 50Mbps",650000,50],["Paket 3 Get 4 100Mbps",790000,100]];
-const card=([n,p,s,pop])=>`<div class="card${pop?' pop':''}">${pop?'<div class="tag">⭐ Terlaris</div>':''}<h3>${n}</h3><div class="speed">${s}<small> Mbps</small></div><div class="dev">Ideal ${D[s]} Perangkat</div><ul class="perks"><li>Unlimited tanpa FUP</li><li>Gratis biaya instalasi</li><li>Speed simetris 1 : 1</li></ul><div class="price">Rp ${p.toLocaleString("id-ID")}<small> /bulan</small></div><a class="btn" target="_blank" href="https://wa.me/6287873867095?text=${encodeURIComponent("Halo, saya tertarik "+n)}">Pilih Paket</a></div>`;
+const B=[["Paket 3Month 100Mbps",650000,100],["Paket 3 Get 4 50Mbps",650000,50],["Paket 3 Get 4 100Mbps",790000,100]];
+const card=([n,p,s,pop])=>`<div class="card${pop?' pop':''}">${pop?'<div class="tag">⭐ Terlaris</div>':''}<h3>${n}</h3><div class="speed">${s}<small> Mbps</small></div><div class="dev">Ideal ${D[s]} Perangkat</div><ul class="perks"><li>Unlimited tanpa FUP</li><li>Gratis biaya instalasi</li><li>Speed simetris 1 : 1</li></ul><div class="price">Rp ${p.toLocaleString("id-ID")}<small> /bulan</small></div><a class="btn" href="#" onclick="openF(event,'${n}')">Pilih Paket</a></div>`;
 document.getElementById("reg").innerHTML=R.map(card).join("");
 document.getElementById("bun").innerHTML=B.map(card).join("");
 const ov=document.getElementById("ov");
-function openF(e){e.preventDefault();ov.classList.add("show")}
+let PK="";
+function openF(e,p){e.preventDefault();PK=p||"";document.getElementById("pk").textContent=PK?"Paket dipilih: "+PK:"";ov.classList.add("show")}
 function closeF(){ov.classList.remove("show")}
 ov.addEventListener("click",e=>{if(e.target===ov)closeF()});
 document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();
-const m="Halo, saya mau berlangganan Wifi XLHome\n\nNama: "+nm.value.trim()+"\nNo HP: "+hp.value.trim()+"\nAlamat: "+al.value.trim();
+const m="Halo, saya mau berlangganan Wifi XLHome\n\n"+(PK?"Paket: "+PK+"\n":"")+"Nama: "+nm.value.trim()+"\nNo HP: "+hp.value.trim()+"\nAlamat: "+al.value.trim();
 window.open("https://wa.me/6287873867095?text="+encodeURIComponent(m),"_blank");closeF();e.target.reset()});
 </script></body></html>
